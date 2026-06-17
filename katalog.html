@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Local Running Shoes | Running Shoes & Gear Specialists</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+        }
+
+        body {
+            background-color: #f8f9fa;
+            color: #1c1c1c;
+        }
+
+        .announcement-bar {
+            background-color: #000;
+            color: #fff;
+            text-align: center;
+            padding: 8px 0;
+            font-size: 12px;
+            font-weight: 500;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        header {
+            background-color: #fff;
+            border-bottom: 1px solid #e5e5e5;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: -0.5px;
+            color: #000;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .logo span {
+            color: #e60000;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        .nav-links li {
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            text-transform: uppercase;
+            transition: color 0.2s;
+            color: #1c1c1c;
+        }
+
+        .nav-links li:hover, .nav-links li.active {
+            color: #e60000;
+        }
+
+        .nav-icons {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        /* Hero Banner (Hanya muncul di halaman utama/Semua Produk) */
+        .hero-banner {
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://via.placeholder.com/1300x400?text=LOKAL+PRIDE+RUNNING') no-repeat center/cover;
+            height: 350px;
+            max-width: 1300px;
+            margin: 20px auto 0;
+            border-radius: 8px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: #fff;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .hero-banner h1 {
+            font-size: 38px;
+            font-weight: 900;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        /* Container Utama */
+        .container {
+            max-width: 1300px;
+            margin: 40px auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            gap: 30px;
+        }
+
+        /* Sidebar Filter */
+        .sidebar {
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid #e5e5e5;
+            height: fit-content;
+        }
+
+        .filter-section {
+            margin-bottom: 25px;
+        }
+
+        .filter-section h3 {
+            font-size: 15px;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+        }
+
+        .filter-list {
+            list-style: none;
+        }
+
+        .filter-list li {
+            margin-bottom: 12px;
+            font-size: 14px;
+            color: #555;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+
+        .filter-list li:hover, .filter-list li.active-filter {
+            color: #e60000;
+            font-weight: bold;
+        }
+
+        /* Bagian Katalog */
+        .catalog-container {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .catalog-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #fff;
+            padding: 15px 20px;
+            border-radius: 8px;
+            border: 1px solid #e5e5e5;
+        }
+
+        .catalog-header h2 {
+            font-size: 18px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 20px;
+        }
+
+        /* Kartu Produk */
+        .product-card {
+            background-color: #fff;
+            border: 1px solid #e5e5e5;
+            border-radius: 8px;
+            padding: 15px;
+            transition: transform 0.2s, box-shadow 0.2s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 220px;
+            background-color: #f0f0f0;
+            border-radius: 6px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .product-image img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        .product-brand {
+            font-size: 12px;
+            text-transform: uppercase;
+            color: #888;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .product-name {
+            font-size: 14px;
+            font-weight: 600;
+            color: #1c1c1c;
+            margin-bottom: 10px;
+            line-height: 1.4;
+            min-height: 40px;
+        }
+
+        .product-price {
+            font-size: 16px;
+            font-weight: 700;
+            color: #000;
+            margin-top: auto;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #000;
+            color: #fff;
+            padding: 60px 20px 30px;
+            margin-top: 60px;
+        }
+
+        .footer-content {
+            max-width: 1300px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            border-bottom: 1px solid #333;
+            padding-bottom: 40px;
+        }
+
+        .footer-col h4 {
+            font-size: 14px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 12px;
+        }
+
+        .footer-col ul li a {
+            color: #aaa;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .footer-bottom {
+            max-width: 1300px;
+            margin: 30px auto 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 13px;
+            color: #666;
+        }
+
+        @media (max-width: 768px) {
+            .container { grid-template-columns: 1fr; }
+            .sidebar { display: none; }
+            .nav-links { display: none; }
+            .hero-banner { height: 200px; margin: 10px; }
+            .hero-banner h1 { font-size: 24px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="announcement-bar">
+        GRATIS ONGKIR SE-INDONESIA* &amp; EXTRA BONUS DI SETIAP PEMBELIAN!
+    </div>
+
+    <!-- Header / Navbar -->
+    <header>
+        <div class="navbar">
+            <a onclick="filterKategori('all')" class="logo">Local<span>Running</span></a>
+            
+            <ul class="nav-links">
+                <li id="menu-all" class="active" onclick="filterKategori('all')">Semua Produk</li>
+                <li id="menu-road" onclick="filterKategori('road')">Road Running</li>
+                <li id="menu-trail" onclick="filterKategori('trail')">Trail Running</li>
+                <li id="menu-racing" onclick="filterKategori('racing')">Racing Shoes</li>
+            </ul>
+
+            <div class="nav-icons">
+                <a href="#">&#128269;</a>
+                <a href="#">&#128100;</a>
+                <a href="#">&#128092; (0)</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Banner Utama -->
+    <div class="hero-banner" id="hero-banner">
+        <h1 id="hero-title">Local Running Shoes</h1>
+        <p>Koleksi Sepatu Lari Brand Lokal Terbaik untuk Performa Maksimalmu</p>
+    </div>
+
+    <!-- Konten Utama -->
+    <div class="container">
+        
+        <!-- Sidebar Filter Kiri -->
+        <aside class="sidebar">
+            <div class="filter-section">
+                <h3>Kategori</h3>
+                <ul class="filter-list">
+                    <li id="side-all" class="active-filter" onclick="filterKategori('all')">Semua Sepatu</li>
+                    <li id="side-road" onclick="filterKategori('road')">Sepatu Lari Jalan Raya</li>
+                    <li id="side-trail" onclick="filterKategori('trail')">Sepatu Trail Running</li>
+                    <li id="side-racing" onclick="filterKategori('racing')">Racing Shoes</li>
+                </ul>
+            </div>
+        </aside>
+
+        <!-- Grid Produk Kanan -->
+        <main class="catalog-container">
+            <div class="catalog-header">
+                <h2 id="catalog-title">Semua Produk</h2>
+                <span id="product-count" style="font-size: 14px; color: #666;">6 Produk ditemukan</span>
+            </div>
+
+            <!-- Tempat Produk Ditampilkan Dinamis -->
+            <div class="product-grid" id="product-grid">
+                <!-- Kodingan produk akan di-generate oleh JavaScript di bawah -->
+            </div>
+        </main>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-col">
+                <h4>Local Running Shoes</h4>
+                <p style="font-size: 14px; color: #aaa; line-height: 1.6;">Spesialis penyedia sepatu lari lokal kualitas terbaik di Indonesia.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Layanan</h4>
+                <ul>
+                    <li><a href="#">Cara Pemesanan</a></li>
+                    <li><a href="#">Lacak Pengiriman</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Local Running Shoes Store. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT UNTUK INTERAKSI KATALOG -->
+    <script>
+        // 1. Data Database Produk Sepatu (Lokal)
+        const databaseProduk = [
+            {
+                id: 1,
+                nama: "910 Nineten Geist Ekiden Running Shoes",
+                brand: "910 Nineten",
+                harga: "Rp 479,000",
+                kategori: "road",
+                gambar: "https://via.placeholder.com/240x220?text=910+Geist"
+            },
+            {
+                id: 2,
+                nama: "Ortuseight Hyperblast 3.0 Sage Teal Original",
+                brand: "Ortuseight",
+                harga: "Rp 744,000",
+                kategori: "road",
+                gambar: "https://via.placeholder.com/240x220?text=Hyperblast+3"
+            },
+            {
+                id: 3,
+                nama: "Mills Enermax Run Trail Exploration",
+                brand: "Mills",
+                harga: "Rp 650,000",
+                kategori: "trail",
+                gambar: "https://via.placeholder.com/240x220?text=Mills+Trail"
+            },
+            {
+                id: 4,
+                nama: "910 Nineten Haze Vision Stealth Black",
+                brand: "910 Nineten",
+                harga: "Rp 529,000",
+                kategori: "racing",
+                gambar: "https://via.placeholder.com/240x220?text=910+Haze"
+            },
+            {
+                id: 5,
+                nama: "Ortuseight Hypersonic 2.1 Carbon Beige",
+                brand: "Ortuseight",
+                harga: "Rp 1,599,000",
+                kategori: "racing",
+                gambar: "https://via.placeholder.com/240x220?text=Hypersonic+Carbon"
+            },
+            {
+                id: 6,
+                nama: "Mills Omega Trail Running Shoes Adventure",
+                brand: "Mills",
+                harga: "Rp 499,000",
+                kategori: "trail",
+                gambar: "https://via.placeholder.com/240x220?text=Mills+Omega+Trail"
+            }
+        ];
+
+        // 2. Fungsi Utama untuk Menyaring dan Membuat Halaman Katalog Berubah
+        function filterKategori(kategoriPilihan) {
+            const grid = document.getElementById('product-grid');
+            const judulKatalog = document.getElementById('catalog-title');
+            const jumlahProduk = document.getElementById('product-count');
+            const judulHero = document.getElementById('hero-title');
+            
+            // Bersihkan isi grid produk terlebih dahulu
+            grid.innerHTML = "";
+
+            // Filter data berdasarkan opsi yang dipilih
+            let produkTerfilter = [];
+            if (kategoriPilihan === 'all') {
+                produkTerfilter = databaseProduk;
+                judulKatalog.innerText = "Semua Produk";
+                judulHero.innerText = "Local Running Shoes";
+            } else {
+                produkTerfilter = databaseProduk.filter(p => p.kategori === kategoriPilihan);
+                
+                // Ubah judul halaman sesuai opsi
+                if(kategoriPilihan === 'road') {
+                    judulKatalog.innerText = "Road Running Shoes";
+                    judulHero.innerText = "Road Running Collection";
+                } else if(kategoriPilihan === 'trail') {
+                    judulKatalog.innerText = "Trail Running Shoes";
+                    judulHero.innerText = "Trail & Offroad Collection";
+                } else if(kategoriPilihan === 'racing') {
+                    judulKatalog.innerText = "Racing / Carbon Shoes";
+                    judulHero.innerText = "Speed & Racing Collection";
+                }
+            }
+
+            // Update info jumlah produk yang ditemukan
+            jumlahProduk.innerText = `${produkTerfilter.length} Produk ditemukan`;
+
+            // Tampilkan kartu produk hasil filter ke dalam HTML
+            produkTerfilter.forEach(produk => {
+                const kartuHtml = `
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="${produk.gambar}" alt="${produk.nama}">
+                        </div>
+                        <div class="product-brand">${produk.brand}</div>
+                        <div class="product-name">${produk.nama}</div>
+                        <div class="product-price">${produk.harga}</div>
+                    </div>
+                `;
+                grid.innerHTML += kartuHtml;
+            });
+
+            // Atur class 'active' di menu navigasi atas agar berubah warna merah
+            document.querySelectorAll('.nav-links li').forEach(li => li.classList.remove('active'));
+            const activeMenu = document.getElementById(`menu-${kategoriPilihan}`);
+            if(activeMenu) activeMenu.classList.add('active');
+
+            // Atur class aktif di sidebar kiri
+            document.querySelectorAll('.filter-list li').forEach(li => li.classList.remove('active-filter'));
+            const activeSide = document.getElementById(`side-${kategoriPilihan}`);
+            if(activeSide) activeSide.add('active-filter');
+        }
+
+        // Jalankan fungsi pertama kali saat halaman pertama kali dibuka
+        window.onload = function() {
+            filterKategori('all');
+        };
+    </script>
+</body>
+</html>
